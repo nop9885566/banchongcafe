@@ -425,6 +425,55 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
             ],
           ),
+
+          // Storefront Notice Banner สำหรับหมวดเค้ก
+          if (_selectedCategory == 'Cake') ...[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF8EE),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFE8D3B8)),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF5E3CE),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(Icons.storefront_rounded, color: AppColors.coffeeBrown, size: 20),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'เค้กและเบเกอรี่จำหน่ายเฉพาะหน้าร้าน',
+                          style: GoogleFonts.notoSansThai(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.coffeeBrown,
+                          ),
+                        ),
+                        Text(
+                          'เพื่อความสดใหม่ กรุณาเลือกซื้อและสั่งที่เคาน์เตอร์หน้าร้าน',
+                          style: GoogleFonts.notoSansThai(
+                            fontSize: 10.5,
+                            color: AppColors.secondaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -628,7 +677,7 @@ class _MenuScreenState extends State<MenuScreen> {
                         ],
                       ),
 
-                      // Price & Add button (+)
+                      // Price & Add button (+) / Storefront Badge
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -641,19 +690,44 @@ class _MenuScreenState extends State<MenuScreen> {
                               color: isAvailable ? AppColors.coffeeBrown : AppColors.secondaryText,
                             ),
                           ),
-                          Container(
-                            width: 30,
-                            height: 30,
-                            decoration: BoxDecoration(
-                              color: isAvailable ? AppColors.primaryDarkGreen : Colors.grey.shade300,
-                              borderRadius: BorderRadius.circular(10),
+                          if (product.isCake)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF5EFE6),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: const Color(0xFFE0D3C1)),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.storefront_rounded, size: 12, color: AppColors.coffeeBrown),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    'เฉพาะหน้าร้าน',
+                                    style: GoogleFonts.notoSansThai(
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.coffeeBrown,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            Container(
+                              width: 30,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                color: isAvailable ? AppColors.primaryDarkGreen : Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Icon(
+                                isAvailable ? Icons.add : Icons.block_rounded,
+                                size: 17,
+                                color: isAvailable ? AppColors.white : Colors.grey.shade600,
+                              ),
                             ),
-                            child: Icon(
-                              isAvailable ? Icons.add : Icons.block_rounded,
-                              size: 17,
-                              color: isAvailable ? AppColors.white : Colors.grey.shade600,
-                            ),
-                          ),
                         ],
                       ),
                     ],

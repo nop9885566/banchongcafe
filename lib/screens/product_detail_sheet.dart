@@ -179,8 +179,63 @@ class _ProductDetailSheetState extends State<ProductDetailSheet> {
                     const SizedBox(height: 20),
                   ],
 
-                  // Quantity Selector
-                  _buildQuantitySection(),
+                  if (widget.product.isCake) ...[
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF8EE),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0xFFE8D3B8)),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF5E3CE),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              Icons.storefront_rounded,
+                              color: AppColors.coffeeBrown,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'จำหน่ายเฉพาะที่หน้าร้านเท่านั้น',
+                                  style: GoogleFonts.notoSansThai(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.coffeeBrown,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  'เค้กและเบเกอรี่ของทางร้านอบสดใหม่ทุกวัน เพื่อคงคุณภาพความสดใหม่ จึงไม่มีบริการสั่งซื้อออนไลน์ กรุณาสอบถามและสั่งซื้อได้ที่เคาน์เตอร์หน้าร้าน บรรจงคาเฟ่',
+                                  style: GoogleFonts.notoSansThai(
+                                    fontSize: 12,
+                                    color: AppColors.secondaryText,
+                                    height: 1.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                  ],
+
+                  // Quantity Selector (เฉพาะเครื่องดื่ม)
+                  if (!widget.product.isCake)
+                    _buildQuantitySection(),
 
                   // Inline Validation Error
                   if (_validationError != null) ...[
@@ -555,14 +610,14 @@ class _ProductDetailSheetState extends State<ProductDetailSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ราคารวม',
+                  widget.product.isCake ? 'ราคา' : 'ราคารวม',
                   style: GoogleFonts.notoSansThai(
                     fontSize: 11,
                     color: AppColors.secondaryText,
                   ),
                 ),
                 Text(
-                  '฿${_totalPrice.toInt()}',
+                  '฿${widget.product.isCake ? widget.product.price.toInt() : _totalPrice.toInt()}',
                   style: GoogleFonts.inter(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
@@ -571,38 +626,65 @@ class _ProductDetailSheetState extends State<ProductDetailSheet> {
                 ),
               ],
             ),
-            const SizedBox(width: 20),
+            const SizedBox(width: 16),
 
-            // Add to Cart Button
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: widget.product.isAvailable ? _onAddToCart : null,
-                icon: Icon(
-                  widget.product.isAvailable ? Icons.shopping_bag_outlined : Icons.block_rounded,
-                  size: 20,
-                ),
-                label: Text(
-                  widget.product.isAvailable ? 'ใส่ตะกร้า' : 'สินค้าหมดชั่วคราว',
-                  style: GoogleFonts.notoSansThai(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: widget.product.isAvailable
-                      ? AppColors.primaryDarkGreen
-                      : AppColors.secondaryText,
-                  foregroundColor: AppColors.white,
-                  disabledBackgroundColor: Colors.grey.shade400,
-                  disabledForegroundColor: Colors.white,
+            // Button (Add to Cart vs Storefront Notice)
+            if (widget.product.isCake)
+              Expanded(
+                child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF5EFE6),
                     borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFFE0D3C1)),
                   ),
-                  elevation: 0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.storefront_rounded, size: 18, color: AppColors.coffeeBrown),
+                      const SizedBox(width: 6),
+                      Text(
+                        'สั่งซื้อได้ที่เคาน์เตอร์หน้าร้าน',
+                        style: GoogleFonts.notoSansThai(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.coffeeBrown,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              Expanded(
+                child: ElevatedButton.icon(
+                  onPressed: widget.product.isAvailable ? _onAddToCart : null,
+                  icon: Icon(
+                    widget.product.isAvailable ? Icons.shopping_bag_outlined : Icons.block_rounded,
+                    size: 20,
+                  ),
+                  label: Text(
+                    widget.product.isAvailable ? 'ใส่ตะกร้า' : 'สินค้าหมดชั่วคราว',
+                    style: GoogleFonts.notoSansThai(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: widget.product.isAvailable
+                        ? AppColors.primaryDarkGreen
+                        : AppColors.secondaryText,
+                    foregroundColor: AppColors.white,
+                    disabledBackgroundColor: Colors.grey.shade400,
+                    disabledForegroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
