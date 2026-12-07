@@ -159,9 +159,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // URL สำหรับ QR Code จาก Backend
-    final qrUrl = '${_apiService.baseUrl.replaceAll('/api', '')}/images/my-qr.jpg';
-
     return MobileContainer(
       appBar: AppHeader(
         title: 'ชำระเงินออเดอร์ #${widget.order.id}',
@@ -240,47 +237,52 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.network(
-                            qrUrl,
-                            width: 200,
-                            height: 200,
+                          child: Image.asset(
+                            'assets/images/my-qr.jpg',
+                            width: 240,
                             fit: BoxFit.contain,
                             errorBuilder: (context, error, stackTrace) {
-                              // แสดงตัวจำลอง QR Code สวยงามกรณีออฟไลน์
-                              return Container(
-                                width: 200,
-                                height: 200,
-                                decoration: BoxDecoration(
-                                  color: AppColors.white,
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: AppColors.border),
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const Icon(
-                                      Icons.qr_code_rounded,
-                                      size: 100,
-                                      color: AppColors.primaryDarkGreen,
+                              return Image.network(
+                                '${_apiService.baseUrl.replaceAll('/api', '')}/images/my-qr.jpg',
+                                width: 240,
+                                fit: BoxFit.contain,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    width: 200,
+                                    height: 200,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.white,
+                                      borderRadius: BorderRadius.circular(8),
+                                      border: Border.all(color: AppColors.border),
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      'พร้อมเพย์ (PromptPay)',
-                                      style: GoogleFonts.notoSansThai(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.primaryDarkGreen,
-                                      ),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        const Icon(
+                                          Icons.qr_code_rounded,
+                                          size: 100,
+                                          color: AppColors.primaryDarkGreen,
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          'พร้อมเพย์ (PromptPay)',
+                                          style: GoogleFonts.notoSansThai(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.primaryDarkGreen,
+                                          ),
+                                        ),
+                                        Text(
+                                          'ร้านบรรจงคาเฟ่',
+                                          style: GoogleFonts.notoSansThai(
+                                            fontSize: 11,
+                                            color: AppColors.secondaryText,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    Text(
-                                      'ร้านบรรจงคาเฟ่',
-                                      style: GoogleFonts.notoSansThai(
-                                        fontSize: 11,
-                                        color: AppColors.secondaryText,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  );
+                                },
                               );
                             },
                           ),
